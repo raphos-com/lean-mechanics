@@ -102,15 +102,19 @@ theorem planeWave_solves (hg : ContDiff ℝ 3 g) (a k : Fin n → ℝ) (ρ c : �
   -- time: `∂²ₜ (a g(k·x - c t)) = c² a g''(k·x - c t)`
   have ht1 : ∀ s, deriv (fun s => a i * g (dotL k x - c * s)) s =
       -(c * a i) * deriv g (dotL k x - c * s) := fun s => by
-    have h := ((d1 (dotL k x - c * s)).hasDerivAt.comp s
-      ((hasDerivAt_id s).const_mul c |>.const_sub (dotL k x))).const_mul (a i)
+    have hlin : HasDerivAt (fun s => dotL k x - c * s) (-(c * 1)) s :=
+      (hasDerivAt_id s).const_mul c |>.const_sub (dotL k x)
+    have h := (HasDerivAt.comp (h := fun s => dotL k x - c * s) s
+      (d1 (dotL k x - c * s)).hasDerivAt hlin).const_mul (a i)
     refine h.deriv.trans ?_
     ring
   have ht2 : deriv (fun s => deriv (fun s => a i * g (dotL k x - c * s)) s) t =
       c ^ 2 * a i * deriv (deriv g) (dotL k x - c * t) := by
     simp only [ht1]
-    have h := ((d2 (dotL k x - c * t)).hasDerivAt.comp t
-      ((hasDerivAt_id t).const_mul c |>.const_sub (dotL k x))).const_mul (-(c * a i))
+    have hlin : HasDerivAt (fun s => dotL k x - c * s) (-(c * 1)) t :=
+      (hasDerivAt_id t).const_mul c |>.const_sub (dotL k x)
+    have h := (HasDerivAt.comp (h := fun s => dotL k x - c * s) t
+      (d2 (dotL k x - c * t)).hasDerivAt hlin).const_mul (-(c * a i))
     refine h.deriv.trans ?_
     ring
   rw [ht2, hprop]

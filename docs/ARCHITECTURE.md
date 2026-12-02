@@ -12,8 +12,8 @@ traced to what Mathlib does or does not provide.
 
 | Item | Pin |
 |---|---|
-| Lean | `leanprover/lean4:v4.34.1` (latest stable release; Mathlib `master` is on `v4.35.0-rc4`) |
-| Mathlib | tag `v4.34.1`, commit `d13f23b723b8a846827a245b89c10fc7d3f11612` |
+| Lean | `leanprover/lean4:v4.36.0` (latest stable release at the time of the bump) |
+| Mathlib | tag `v4.36.0`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | doc-gen4 | the tag matching the Lean toolchain (built in `docbuild/`) |
 
 `lean-toolchain` and `lake-manifest.json` are committed. Bumps happen only in a

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Toolchain
+- Bumped Lean and Mathlib from `v4.34.1` to `v4.36.0` (also `papers/` and `docbuild/`, with
+  doc-gen4 `v4.36.0`). Proof-only fixes; no statement changed. `allowNonModules = true` silences
+  Lake's new warning for files without a `module` header that import Mathlib.
+
 ### Project
 - Licensed under Apache-2.0 (`LICENSE`, Lake and `CITATION.cff` metadata); README with
   highlights linked to the API documentation, dependency instructions and a note on AI assistance.

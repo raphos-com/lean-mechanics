@@ -339,8 +339,11 @@ theorem tendsto_energy_ratio (hc : 0 < c) (hm : m ≠ 0) :
       (𝓝 0) (𝓝 1) := by
     have : ContinuousAt
         (fun v : ℝ => 2 / (√(1 - v ^ 2 / c ^ 2) * (1 + √(1 - v ^ 2 / c ^ 2)))) 0 := by
-      apply ContinuousAt.div continuousAt_const (by fun_prop)
-      norm_num
+      have hd : ContinuousAt
+          (fun v : ℝ => √(1 - v ^ 2 / c ^ 2) * (1 + √(1 - v ^ 2 / c ^ 2))) 0 := by
+        fun_prop
+      have hd0 : √(1 - 0 ^ 2 / c ^ 2) * (1 + √(1 - 0 ^ 2 / c ^ 2)) ≠ 0 := by norm_num
+      exact continuousAt_const.div hd hd0
     convert this.tendsto using 2
     norm_num
   refine (hg.mono_left nhdsWithin_le_nhds).congr' ?_

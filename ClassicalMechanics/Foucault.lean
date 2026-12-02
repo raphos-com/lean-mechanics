@@ -167,8 +167,8 @@ theorem explicit_solves {Ωz k ω : ℝ} (hω : ω ^ 2 = k + Ωz ^ 2) (A B : ℂ
   have hω' : ((k + Ωz ^ 2 : ℝ) : ℂ) = (ω : ℂ) ^ 2 := by rw [← hω]; push_cast; ring
   have hl : HasDerivAt (fun s : ℝ => (ω : ℂ) * s) ω t := by
     simpa using ((hasDerivAt_id t).ofReal_comp).const_mul (ω : ℂ)
-  have hc := (Complex.hasDerivAt_cos (ω * t)).comp t hl
-  have hs := (Complex.hasDerivAt_sin (ω * t)).comp t hl
+  have hc := (Complex.hasDerivAt_cos (ω * t)).comp (h := fun s : ℝ => (ω : ℂ) * s) t hl
+  have hs := (Complex.hasDerivAt_sin (ω * t)).comp (h := fun s : ℝ => (ω : ℂ) * s) t hl
   refine ⟨?_, ?_, ?_⟩
   · convert (hc.const_mul A).add (hs.const_mul B) using 1
     · rfl

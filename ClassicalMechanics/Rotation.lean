@@ -89,7 +89,7 @@ theorem spatial_skew (t : ℝ) : (B.Ω t)ᵀ = -B.Ω t := by
     (B.hasDerivAt_R t i k).mul (B.hasDerivAt_R t j k)
   have h0 := deriv_const_eq_zero (fun s => by
     have := congrFun (congrFun (B.orth' s) i) j
-    simp only [mul_apply, transpose_apply] at this
+    simp only [Matrix.mul_apply, transpose_apply] at this
     exact this) h
   simp only [Finset.sum_add_distrib] at h0
   change ∑ k, B.R' t j k * B.R t i k = -(∑ k, B.R' t i k * B.R t j k)
@@ -104,7 +104,7 @@ theorem body_skew (t : ℝ) : (B.W t)ᵀ = -B.W t := by
     (B.hasDerivAt_R t k i).mul (B.hasDerivAt_R t k j)
   have h0 := deriv_const_eq_zero (fun s => by
     have := congrFun (congrFun (B.orth s) i) j
-    simp only [mul_apply, transpose_apply] at this
+    simp only [Matrix.mul_apply, transpose_apply] at this
     exact this) h
   simp only [Finset.sum_add_distrib] at h0
   change ∑ k, B.R t k j * B.R' t k i = -(∑ k, B.R t k i * B.R' t k j)

@@ -519,7 +519,7 @@ theorem lyapunovStable : ∃ r > 0, ∀ ε, 0 < ε → ε ≤ r → ∃ δ > 0, 
     simp only [hk0, zero_add] at hd
     linarith [(abs_lt.1 hd).2]
   have hE : ∀ t, P.kinetic (γ.q t) (γ.v t) + P.potential (γ.q t) < P.potential 0 + η :=
-    fun t => P.energy_const hγ t 0 ▸ hE0
+    fun t => (P.energy_const hγ t 0).trans_lt hE0
   -- the motion never reaches the sphere
   have hpos : ∀ t, ‖γ.q t‖ < ε := by
     intro t

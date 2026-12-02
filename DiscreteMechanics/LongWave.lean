@@ -93,7 +93,7 @@ theorem tendsto_discreteLaplacian_isotropic {c : ℝ}
   rw [zero_sub] at this
   refine this.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with k hk
-  have hn : ‖k‖ ^ 2 ≠ 0 := by positivity
+  have hn : ‖k‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 hk)
   rw [hc, add_div, mul_div_cancel_right₀ _ hn, add_sub_cancel_right]
 
 end Laplacian

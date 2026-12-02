@@ -292,7 +292,7 @@ theorem cantilever_stress (d c : ℝ) (x : Fin 2 → ℝ) :
     sig11 (cantilever d c) x = 6 * d * x 0 * x 1 ∧ sig22 (cantilever d c) x = 0 ∧
       sig12 (cantilever d c) x = 3 * d * (c ^ 2 - x 1 ^ 2) ∧ bilap (cantilever d c) x = 0 := by
   simp only [sig11, sig22, sig12, bilap, Fin.sum_univ_two, cantilever_pd0, cantilever_pd1]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try pd_simp) <;> ring
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> pd_simp <;> ring
 
 /-- Cantilever: the long edges `x₂ = ±c` are traction free (`σ₂₂ = σ₁₂ = 0`). -/
 theorem cantilever_traction_free (d c : ℝ) (x : Fin 2 → ℝ) (hx : x 1 = c ∨ x 1 = -c) :

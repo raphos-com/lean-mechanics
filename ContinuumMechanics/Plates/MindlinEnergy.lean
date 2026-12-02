@@ -86,7 +86,8 @@ theorem contDiff_shear (i : Fin n) : ContDiff ℝ 1 (shear w φ i) :=
   (contDiff_pd hw i).add ((hφ i).of_le (by norm_num))
 
 theorem continuous_resW : Continuous (resW S w φ) :=
-  continuous_const.mul (continuous_finsetSum _ fun i _ => continuous_pd (contDiff_shear hw hφ i) i)
+  continuous_const.fun_mul
+    (continuous_finsetSum _ fun i _ => continuous_pd (contDiff_shear hw hφ i) i)
 
 theorem continuous_resPhi (i : Fin n) : Continuous (resPhi D ν S w φ i) :=
   (continuous_const.mul ((continuous_const.mul (continuous_pd (contDiff_div hφ) i)).add

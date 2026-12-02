@@ -79,7 +79,7 @@ theorem hasDerivAt_profile_wall {f : ℝ → ℝ} {β : ℝ} (hf : HasDerivAt f 
   have h : HasDerivAt (fun y : ℝ => y / δ) (1 / δ) 0 := (hasDerivAt_id 0).div_const δ
   have h2 : HasDerivAt (fun y => f (y / δ)) (β * (1 / δ)) 0 := by
     have hf' : HasDerivAt f β (0 / δ) := by simpa using hf
-    exact hf'.comp 0 h
+    exact HasDerivAt.comp (h := fun y : ℝ => y / δ) 0 hf' h
   convert (h2.const_mul U).const_mul μ using 1
   simp only [wallShear]
   ring
@@ -149,7 +149,7 @@ theorem eq_blThickness_of_hasDerivAt {k : ℝ} {δ : ℝ → ℝ}
     · exact (hd y hy0).continuousAt.continuousWithinAt
   obtain ⟨c, hc', hcd⟩ := exists_hasDerivAt_eq_slope (fun y => δ y ^ 2 - 2 * k * y)
     (fun y => 2 * δ y * (k / δ y) - 2 * k) hx
-    ((hcont.pow 2).sub (by fun_prop))
+    ((hcont.fun_pow 2).fun_sub (by fun_prop))
     (fun y hy => by
       have := ((hd y hy.1).pow 2).sub ((hasDerivAt_id y).const_mul (2 * k))
       exact this.congr_deriv (by simp))

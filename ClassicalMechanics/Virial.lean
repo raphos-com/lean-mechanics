@@ -69,6 +69,7 @@ theorem integral_eq (ha : ∀ i, Continuous fun t => S.a t i) (τ : ℝ) :
   have hc : Continuous fun t => 2 * S.kinetic t + S.virialF t := by
     rw [e]
     refine continuous_finsetSum _ fun i _ => continuous_const.mul ?_
+    change Continuous fun t => S.v t i ⬝ᵥ S.v t i + S.x t i ⬝ᵥ S.a t i
     simp only [dotProduct]
     exact (continuous_finsetSum _ fun k _ =>
       ((continuous_apply k).comp (hv i)).mul ((continuous_apply k).comp (hv i))).add

@@ -292,7 +292,8 @@ theorem tendsto_whirlAmp_atTop : Tendsto J.whirlAmp atTop (𝓝 (-(J.e : ℂ))) 
   have hlim : Tendsto (fun Ω : ℝ => (J.m : ℂ) * J.e /
       (((J.k / Ω ^ 2 - J.m : ℝ) : ℂ) + ((J.c / Ω : ℝ) : ℂ) * I)) atTop
       (𝓝 ((J.m : ℂ) * J.e / -(J.m : ℂ))) :=
-    tendsto_const_nhds.div hX (neg_ne_zero.2 (by exact_mod_cast hm.ne'))
+    Filter.Tendsto.div (f := fun _ => (J.m : ℂ) * J.e) tendsto_const_nhds hX
+      (neg_ne_zero.2 (by exact_mod_cast hm.ne'))
   have heq : (J.m : ℂ) * J.e / -(J.m : ℂ) = -(J.e : ℂ) := by
     field_simp [show (J.m : ℂ) ≠ 0 by exact_mod_cast hm.ne']
   rw [heq] at hlim

@@ -132,7 +132,7 @@ theorem exists_modalBasis (S : SmallOscillations n) (hK : S.K.PosSemidef) :
   obtain ⟨φ, ω, hon, hmode⟩ := S.exists_modes_general hK
   refine ⟨⟨(Matrix.of φ)ᵀ, ω, ?_, fun j => ?_⟩⟩
   · ext i j
-    rw [mul_mul_apply, transpose_transpose, one_apply]
+    rw [mul_mul_apply, transpose_transpose, Matrix.one_apply]
     exact hon i j
   · rw [transpose_transpose]
     exact hmode j
@@ -172,7 +172,7 @@ theorem transpose_injective {x y : Fin n → ℝ} (h : B.Φᵀ *ᵥ x = B.Φᵀ 
 theorem stiffness : B.Φᵀ * S.K * B.Φ = diagonal fun j => B.ω j ^ 2 := by
   ext i j
   have hij : B.Φᵀ i ⬝ᵥ S.M *ᵥ B.Φᵀ j = if i = j then 1 else 0 := by
-    rw [← mul_mul_apply, B.orthonormal, one_apply]
+    rw [← mul_mul_apply, B.orthonormal, Matrix.one_apply]
   rw [mul_mul_apply, B.isMode j, dotProduct_smul, hij, diagonal_apply]
   split_ifs with h
   · subst h; simp
@@ -181,7 +181,7 @@ theorem stiffness : B.Φᵀ * S.K * B.Φ = diagonal fun j => B.ω j ^ 2 := by
 /-- `M`-orthonormality of the modes: `φᵢᵀMφⱼ = δᵢⱼ`. -/
 theorem mode_orthonormal (i j : Fin n) :
     B.Φᵀ i ⬝ᵥ S.M *ᵥ B.Φᵀ j = if i = j then 1 else 0 := by
-  rw [← mul_mul_apply, B.orthonormal, one_apply]
+  rw [← mul_mul_apply, B.orthonormal, Matrix.one_apply]
 
 /-- `Φ η = Σⱼ ηⱼ φⱼ`: physical coordinates as a superposition of modes. -/
 theorem mulVec_eq_sum (η : Fin n → ℝ) : B.Φ *ᵥ η = ∑ j, η j • B.Φᵀ j := by
@@ -280,7 +280,7 @@ theorem rayleigh_modal {α β : ℝ} (hC : S.C = α • S.M + β • S.K) :
   rw [hC, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.smul_mul, hK, hM]
   ext i j
-  simp only [Matrix.add_apply, Matrix.smul_apply, one_apply, diagonal_apply, smul_eq_mul]
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, diagonal_apply, smul_eq_mul]
   split_ifs <;> ring
 
 /-- The **modal damping ratios** of Rayleigh damping: `α + βωⱼ² = 2ζⱼωⱼ` with
