@@ -272,7 +272,7 @@ theorem existsUnique_galerkin {a : V →L[ℝ] V →L[ℝ] ℝ} {α : ℝ} (hα 
 theorem existsUnique_galerkin_of_finiteDimensional {a : V →L[ℝ] V →L[ℝ] ℝ} {α : ℝ}
     (hα : 0 < α) (hcoer : ∀ v, α * ‖v‖ ^ 2 ≤ a v v) (ℓ : V →L[ℝ] ℝ) (Vh : Submodule ℝ V)
     [FiniteDimensional ℝ Vh] : ∃! uh : V, IsGalerkinSolution a ℓ Vh uh :=
-  haveI : CompleteSpace Vh := FiniteDimensional.complete ℝ Vh
+  haveI : CompleteSpace Vh := FiniteDimensional.completeSpace ℝ Vh
   existsUnique_galerkin hα hcoer ℓ Vh
 
 end Hilbert

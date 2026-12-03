@@ -1,6 +1,6 @@
 # Roadmap
 
-The repository contains three libraries built on Mathlib (Lean `v4.34.1`):
+The repository contains three libraries built on Mathlib (Lean `v4.36.0`):
 
 * **`ClassicalMechanics`**: systems of particles and their conservation laws, the Kepler
   problem, rigid bodies, oscillators and Lagrangian mechanics;

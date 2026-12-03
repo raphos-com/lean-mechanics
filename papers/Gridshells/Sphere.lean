@@ -71,7 +71,7 @@ theorem dot_eq_parseval {e₁ e₂ e₃ : Fin 3 → ℝ} (h11 : e₁ ⬝ᵥ e₁
   have hM : M * Mᵀ = 1 := by
     ext i j
     have : (M * Mᵀ) i j = (![e₁, e₂, e₃] i) ⬝ᵥ (![e₁, e₂, e₃] j) := by
-      simp [M, mul_apply, dotProduct]
+      simp [M, Matrix.mul_apply, dotProduct]
     rw [this]
     fin_cases i <;> fin_cases j <;>
       simp [h11, h22, h33, h12, h13, h23, dotProduct_comm e₂ e₁, dotProduct_comm e₃ e₁,

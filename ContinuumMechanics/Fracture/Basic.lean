@@ -252,7 +252,7 @@ theorem fracture_criterion {K KIC E' : ℝ} (hK : 0 ≤ K) (hKIC : 0 ≤ KIC) (h
   · rintro rfl; rfl
   · intro h
     simp only [irwinG] at h
-    rw [div_left_inj' hE.ne'] at h
+    rw [div_left_inj₀ hE.ne'] at h
     exact (sq_eq_sq₀ hK hKIC).mp h
 
 /-! ### The compliance method -/

@@ -100,7 +100,7 @@ theorem poincare_scalar {f : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 1 f) (h
   have hsq : ContDiff ℝ 1 fun x => f x ^ 2 := hf.pow 2
   have hsqc : HasCompactSupport fun x => f x ^ 2 :=
     hc.comp_left (g := fun y : ℝ => y ^ 2) (by simp)
-  have ibp := integral_mul_pd hsq (contDiff_apply ℝ ℝ j) hsqc j
+  have ibp := integral_mul_pd hsq (contDiff_apply ℝ (fun _ : Fin n => ℝ) j) hsqc j
   simp only [pd_coord, mul_one, pd_sq (hf.differentiable one_ne_zero)] at ibp
   have e1 : ∫ x, f x ^ 2 = -(2 * ∫ x, φ x * pd f j x) := by
     rw [ibp, ← integral_const_mul]

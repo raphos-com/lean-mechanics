@@ -73,12 +73,13 @@ theorem shear_selfEquilibrated (x y : ℝ) :
 /-- `(i·)ᵀ (i·) = (3/2) I`. -/
 theorem embed_transpose_mul : embedᵀ * embed = (3 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext a b
-  simp only [mul_apply, transpose_apply, embed, Fintype.sum_prod_type, Fin.sum_univ_two]
+  simp only [Matrix.mul_apply, transpose_apply, embed, Fintype.sum_prod_type, Fin.sum_univ_two]
   fin_cases a <;> fin_cases b <;>
     simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, and_self, ↓reduceIte, add_self_div_two,
       mul_one, Fin.zero_eq_one_iff, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, and_true, and_false,
-      add_zero, zero_add, zero_div, mul_zero, zero_mul, one_div, Matrix.smul_apply, one_apply_eq,
-      one_apply_ne, ne_eq, not_false_eq_true, smul_eq_mul, Nat.reduceAdd] <;> norm_num
+      add_zero, zero_add, zero_div, mul_zero, zero_mul, one_div, Matrix.smul_apply,
+      Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq, not_false_eq_true, smul_eq_mul,
+      Nat.reduceAdd] <;> norm_num
 
 /-! ### Homogeneous plates -/
 

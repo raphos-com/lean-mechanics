@@ -141,12 +141,11 @@ theorem rutherford_cot {m k E L2 : ℝ} (hm : 0 < m) (hk : k ≠ 0) (hE : 0 < E)
 theorem hasDerivAt_impactOfAngle (k E : ℝ) {Θ : ℝ} (hs : sin (Θ / 2) ≠ 0) :
     HasDerivAt (impactOfAngle k E) (-|k| / (4 * E * sin (Θ / 2) ^ 2)) Θ := by
   have hh : HasDerivAt (fun θ : ℝ => θ / 2) (1 / 2) Θ := (hasDerivAt_id Θ).div_const 2
-  have hc := (hasDerivAt_cos (Θ / 2)).comp Θ hh
-  have hsn := (hasDerivAt_sin (Θ / 2)).comp Θ hh
+  have hc := hh.cos
+  have hsn := hh.sin
   have hq := ((hc.div hsn hs).const_mul (|k| / (2 * E)))
   refine HasDerivAt.congr_deriv (f := impactOfAngle k E) hq ?_
   have h := sin_sq_add_cos_sq (Θ / 2)
-  simp only [Function.comp_apply]
   field_simp
   linear_combination (-(abs k) * 4 * E⁻¹) * h
 

@@ -68,7 +68,7 @@ def stiffness (C : Matrix B D ℝ) (k : B → ℝ) : Matrix D D ℝ := Cᵀ * di
 /-- Entries of the stiffness matrix: `K i j = Σ_b k_b C b i C b j`. -/
 theorem stiffness_apply (C : Matrix B D ℝ) (k : B → ℝ) (i j : D) :
     stiffness C k i j = ∑ b, k b * C b i * C b j := by
-  rw [stiffness, Matrix.mul_assoc, mul_apply]
+  rw [stiffness, Matrix.mul_assoc, Matrix.mul_apply]
   exact Finset.sum_congr rfl fun b _ => by rw [diagonal_mul, transpose_apply]; ring
 
 /-- The stiffness matrix is **symmetric**. -/

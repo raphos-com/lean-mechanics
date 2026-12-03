@@ -312,8 +312,19 @@ theorem beamStiffness_mulVec_nodalValues_cubic (EI L : ℝ) (hL : L ≠ 0) {p : 
   simp only [nodalValues, ContinuumMechanics.Beams.deriv_eval,
     ContinuumMechanics.Beams.iteratedDeriv_eval]
   obtain ⟨a, b, c, d, rfl⟩ := exists_cubic hp
+  have h1 : derivative (C a + C b * X + C c * X ^ 2 + C d * X ^ 3) =
+      C b + C (c * 2) * X + C (d * 3) * X ^ 2 := by
+    simp only [derivative_add, derivative_C, derivative_C_mul_X, derivative_C_mul_X_pow,
+      zero_add, Nat.cast_ofNat, Nat.reduceSub, pow_one]
+  have h2 : derivative (C b + C (c * 2) * X + C (d * 3) * X ^ 2) =
+      C (c * 2) + C (d * 3 * 2) * X := by
+    simp only [derivative_add, derivative_C, derivative_C_mul_X, derivative_C_mul_X_pow,
+      zero_add, Nat.cast_ofNat, Nat.reduceSub, pow_one]
+  have h3 : derivative (C (c * 2) + C (d * 3 * 2) * X) = C (d * 3 * 2) := by
+    simp only [derivative_add, derivative_C, derivative_C_mul_X, zero_add]
+  simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, h1, h2, h3]
   ext i
-  fin_cases i <;> simp [derivative_mul, Function.iterate_succ] <;> field_simp <;> ring
+  fin_cases i <;> simp <;> field_simp <;> ring
 
 /-- The integral of a function that agrees with a cubic everywhere. -/
 theorem integral_cubic_of_eq {f : ℝ → ℝ} (L c₀ c₁ c₂ c₃ : ℝ)

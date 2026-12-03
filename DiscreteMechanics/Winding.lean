@@ -117,7 +117,7 @@ theorem winding_eq_card_roots {p : ℂ[X]} (hp : p ≠ 0)
     (IsAlgClosed.card_roots_eq_natDegree (k := ℂ) (p := p))
   rw [← winding_rootProd _ hroots]
   unfold winding
-  congr 1
+  refine congrArg ((2 * Real.pi * I)⁻¹ * ·) ?_
   refine circleIntegral.integral_congr zero_le_one fun z hz => ?_
   conv_lhs => rw [← hfac]
   simp only [rootProd, derivative_mul, derivative_C, zero_mul, zero_add, eval_mul, eval_C]

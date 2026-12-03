@@ -447,7 +447,7 @@ theorem dupuit_continuity {h₁ h₂ L x : ℝ} (hL : L ≠ 0)
   have hc : Continuous fun y => h₁ ^ 2 - (h₁ ^ 2 - h₂ ^ 2) * y / L := by fun_prop
   have hev : (fun y => dupuitHead h₁ h₂ L y * deriv (dupuitHead h₁ h₂ L) y) =ᶠ[nhds x]
       fun _ => -(h₁ ^ 2 - h₂ ^ 2) / (2 * L) :=
-    ((isOpen_lt continuous_const hc).eventually_mem hr).mono fun y hy =>
+    ((isOpen_lt (continuous_const (y := (0 : ℝ))) hc).eventually_mem hr).mono fun y hy =>
       dupuitHead_mul_deriv hL hy
   rw [hev.deriv_eq, deriv_const]
 

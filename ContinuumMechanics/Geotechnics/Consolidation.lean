@@ -291,11 +291,9 @@ theorem term_eq_mode (m : ℕ) :
   · simp [term, Heat.mode, Heat.rate, timeFactor]
   simp only [term, Heat.mode, Heat.rate, timeFactor, modeM]
   push_cast
-  congr 1
-  · congr 2
-    field_simp
-  · congr 1
-    field_simp
+  rw [show -((2 * (m : ℝ) + 1) * π / 2) ^ 2 * (cv * t / H ^ 2) =
+      -(cv * ((2 * m + 1) * π / (2 * H)) ^ 2) * t by field_simp,
+    show (2 * (m : ℝ) + 1) * π / 2 * z / H = (2 * m + 1) * π / (2 * H) * z by field_simp]
 
 /-- **Each term solves Terzaghi's consolidation equation.** -/
 theorem isConsolidation_term (m : ℕ) : IsConsolidation cv (term u₀ H cv m) := by

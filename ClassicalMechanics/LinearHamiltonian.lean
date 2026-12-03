@@ -50,8 +50,8 @@ theorem hasDerivAt_mul_entry {m : Type*} [Fintype m] {M N M' N' : ℝ → Matrix
     HasDerivAt (fun s => (M s * N s) i j) ((M' t * N t + M t * N' t) i j) t := by
   have h := HasDerivAt.fun_sum (u := Finset.univ) fun k _ => (hM i k).mul (hN k j)
   convert h using 1
-  · funext s; simp [mul_apply]
-  · simp [mul_apply, Finset.sum_add_distrib]
+  · funext s; simp [Matrix.mul_apply]
+  · simp [Matrix.mul_apply, Finset.sum_add_distrib]
 
 /-- The fundamental matrix of the linear Hamiltonian system `Φ̇ = A Φ`, `Φ(0) = I`. -/
 structure LinearHamiltonianFlow (S : Matrix (l ⊕ l) (l ⊕ l) ℝ) where

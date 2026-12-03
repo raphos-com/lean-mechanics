@@ -428,8 +428,8 @@ theorem cos_anomaly_sub (hk : 0 < K.k) (hL : K.L 0 ≠ 0) (hE : K.E 0 < 0) (s t 
 /-- The position is determined by the eccentric anomaly: equal `(cos E, sin E)` give equal `x`. -/
 theorem x_eq_of_anom (hk : 0 < K.k) (hL : K.L 0 ≠ 0) (hE : K.E 0 < 0) {s t : ℝ}
     (hc : K.cosAnom s = K.cosAnom t) (hs : K.sinAnom s = K.sinAnom t) : K.x s = K.x t := by
-  rw [cosAnom, cosAnom, add_left_inj, div_left_inj' (semiMajor_pos hk hL hE).ne'] at hc
-  rw [sinAnom, sinAnom, div_left_inj' (semiMinor_pos hk hL hE).ne'] at hs
+  rw [cosAnom, cosAnom, add_left_inj, div_left_inj₀ (semiMajor_pos hk hL hE).ne'] at hc
+  rw [sinAnom, sinAnom, div_left_inj₀ (semiMinor_pos hk hL hE).ne'] at hs
   rw [eq_axis_decomp hL (K.planar s), eq_axis_decomp hL (K.planar t), hc, hs]
 
 

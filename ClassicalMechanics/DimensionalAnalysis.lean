@@ -418,7 +418,7 @@ theorem drag_rank : dragDim.rank = 3 := by
     intro v
     refine ⟨![0, v 0, -v 2, v 1 + 3 * v 0 + v 2, 0], ?_⟩
     ext i; fin_cases i <;> simp [dragDim, mulVec, dotProduct, Fin.sum_univ_five]
-    all_goals ring
+    ring
   rw [Matrix.rank, hs, finrank_top, Module.finrank_fin_fun]
 
 /-- The drag problem has exactly two independent π-groups (`5 - 3 = 2`). -/

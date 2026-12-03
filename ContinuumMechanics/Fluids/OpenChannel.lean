@@ -87,7 +87,7 @@ theorem specificEnergy_eq (hg : 0 < g) (y : ℝ) :
 /-- `E` is continuous on `(0, ∞)`. -/
 theorem continuousOn_specificEnergy (hg : 0 < g) : ContinuousOn (specificEnergy g q) (Ioi 0) := by
   unfold specificEnergy
-  exact continuousOn_id.add (continuousOn_const.div (by fun_prop) fun y (hy : 0 < y) =>
+  exact continuousOn_id.fun_add (continuousOn_const.div₀ (by fun_prop) fun y (hy : 0 < y) =>
     (mul_pos (mul_pos two_pos hg) (pow_pos hy 2)).ne')
 
 /-- The specific energy is strictly convex on `(0, ∞)` (for `q ≠ 0`). -/

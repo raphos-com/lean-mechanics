@@ -75,7 +75,7 @@ theorem deriv_fixedFreeUniformSol (q P : ℝ) :
     (((hasDerivAt_pow 2 x).const_mul q).div_const 2)).div_const b.EA)
   rw [show deriv (b.fixedFreeUniformSol q P) x = _ from h.deriv]
   norm_num
-  try ring
+  ring
 
 theorem fixedFree_uniform (q P : ℝ) :
     b.Equilibrium (fun _ => q) (b.fixedFreeUniformSol q P) ∧
@@ -119,7 +119,7 @@ theorem fixedFixed_uniform (q : ℝ) :
       (((hasDerivAt_const x b.L).sub ((hasDerivAt_id x).const_mul 2)).const_mul q).div_const _
     rw [h.deriv]
     field_simp
-    try ring
+    ring
   refine ⟨fun x _ => ?_, ?_, ?_⟩
   · rw [h1, h2]
     field_simp
@@ -144,7 +144,6 @@ theorem fixedFree_linear (q₀ : ℝ) :
       ((hasDerivAt_pow 3 x).div_const 3)).const_mul q₀).div_const (2 * b.L * b.EA))
     rw [show deriv (b.fixedFreeLinearSol q₀) x = _ from h.deriv]
     norm_num
-    try ring
   have h2 : deriv (fun x => q₀ * (b.L ^ 2 - x ^ 2) / (2 * b.L * b.EA)) =
       fun x => -q₀ * x / (b.L * b.EA) := by
     ext x
